@@ -6,15 +6,52 @@
 <title>Daily Devotional</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f4efe8;color:#332d3b}body{font-family:Georgia,'Times New Roman',serif;padding:24px}.wrap{max-width:780px;margin:0 auto}.eyebrow{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;color:#7a678f;margin-bottom:8px}.hero{background:#fffaf4;border:1px solid #e6d9ec;border-radius:24px;padding:28px;box-shadow:0 12px 30px rgba(63,42,80,.08)}h1{margin:0 0 6px;font-size:clamp(2rem,7vw,3.6rem);line-height:1.02;color:#5f467a}.meta{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#806f88;font-size:.95rem;margin-bottom:22px}.verse{font-size:1.18rem;line-height:1.65;padding:18px 20px;border-left:4px solid #9a7ab8;background:#f6f0fa;border-radius:0 16px 16px 0;margin-bottom:26px}.body p{font-size:1.08rem;line-height:1.78;margin:0 0 1.15em}.reflection{margin-top:28px;padding:20px;border-radius:18px;background:#efe7f5}.reflection strong{display:block;margin-bottom:8px;color:#654b7d}.archive{margin-top:34px}.archive h2{font-size:1.5rem;margin-bottom:14px}.archive-list{display:grid;gap:12px}.archive-item{width:100%;text-align:left;border:1px solid #dfd4e5;background:#fff;border-radius:16px;padding:16px 18px;color:#3e3545;cursor:pointer}.archive-item strong{display:block;font-family:Georgia,'Times New Roman',serif;font-size:1.08rem}.archive-item span{display:block;margin-top:5px;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#817287;font-size:.88rem}.archive-item.active{border-color:#9a7ab8;background:#f7f1fb}@media(max-width:560px){body{padding:14px}.hero{padding:22px 18px}}
+/* Calendar archive */
+.archive{margin-top:26px;scroll-margin-top:20px}
+.archive h2{margin:0 0 6px;color:#5f467a;font-size:1.65rem}
+.read-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 16px;font:600 .85rem system-ui,sans-serif}
+.read-nav a,.read-nav button{border:1px solid #dcd0e8;background:#fffaf4;color:#5f467a;padding:10px 14px;text-decoration:none;border-radius:999px;font:inherit;cursor:pointer}
+.read-nav a:hover,.read-nav button:hover{background:#efe7f5}
+.calendar-card{background:#fffaf4;border:1px solid #e6d9ec;border-radius:24px;padding:24px;box-shadow:0 12px 30px rgba(63,42,80,.06)}
+.calendar-note{margin:0 0 18px;color:#6c5a76;font:400 .9rem/1.5 system-ui,sans-serif}
+.calendar-controls{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.calendar-controls button{width:44px;height:44px;flex:none;border:1px solid #d9cde4;background:#fff;color:#624778;border-radius:12px;font:bold 1.25rem system-ui,sans-serif;cursor:pointer}
+.calendar-controls button:disabled{opacity:.3;cursor:default}
+.calendar-controls select{min-width:0;flex:1;width:100%;height:44px;border:1px solid #d9cde4;background:#fff;color:#5f467a;border-radius:12px;padding:0 12px;font:600 1rem system-ui,sans-serif}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.calendar-weekday{font:600 .72rem system-ui,sans-serif;text-align:center;color:#746283;padding:5px 0}
+.calendar-day,.calendar-empty{min-height:46px;aspect-ratio:1.35;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:4px;border-radius:11px;font:600 .95rem system-ui,sans-serif}
+.calendar-day{border:1px solid #dfd2e9;background:#f7f1fb;color:#583d73;cursor:pointer}
+.calendar-day:hover:not(:disabled){background:#e9dcf4;border-color:#a88bc4}
+.calendar-day .dot{width:5px;height:5px;border-radius:50%;background:#9a7ab8}
+.calendar-day:disabled{border:1px solid transparent;background:transparent;color:#b0a5b4;font-weight:400;cursor:default}
+.calendar-day[aria-pressed="true"]{background:#664b80;border-color:#664b80;color:#fff}
+.calendar-day[aria-pressed="true"] .dot{background:#fff}
+.calendar-controls button:focus-visible,.calendar-controls select:focus-visible,.calendar-day:focus-visible,.read-nav a:focus-visible,.read-nav button:focus-visible{outline:3px solid #9471b2;outline-offset:2px}
+.calendar-caption{display:flex;gap:8px;align-items:center;margin:16px 0 0;color:#6c5a76;font:400 .83rem/1.4 system-ui,sans-serif}
+.legend-dot{width:7px;height:7px;border-radius:50%;background:#9a7ab8;flex:none}
+.calendar-summary{margin:12px 0 0;color:#5f467a;font:600 .86rem/1.4 system-ui,sans-serif}
+@media(max-width:560px){.calendar-card{padding:16px}.calendar-grid{gap:4px}.calendar-day,.calendar-empty{min-height:40px;aspect-ratio:1}.calendar-controls{gap:7px}.calendar-controls select{padding:0 8px;font-size:.93rem}.calendar-day{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <section class="hero" id="entry"></section>
-  <section class="archive">
+  <nav class="read-nav" aria-label="Devotional navigation"><button type="button" id="latest-reading">Latest reading</button><a href="#archive-calendar">Browse archive ↓</a></nav>
+  <section class="hero" id="entry" tabindex="-1"></section>
+  <section class="archive calendar-card" id="archive-calendar" aria-labelledby="archive-heading">
     <div class="eyebrow">Saved reflections</div>
-    <h2>Previous Devotionals</h2>
-    <div class="archive-list" id="archive"></div>
+    <h2 id="archive-heading">Devotional Calendar</h2>
+    <p class="calendar-note">Choose a date to revisit a devotional. Browse any month in the archive.</p>
+    <div class="calendar-controls" id="calendar-controls">
+      <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+      <select id="month-select" aria-label="Choose a month"></select>
+      <button type="button" id="next-month" aria-label="Next month">›</button>
+    </div>
+    <div class="calendar-grid" id="weekdays" aria-hidden="true"><div class="calendar-weekday">Sun</div><div class="calendar-weekday">Mon</div><div class="calendar-weekday">Tue</div><div class="calendar-weekday">Wed</div><div class="calendar-weekday">Thu</div><div class="calendar-weekday">Fri</div><div class="calendar-weekday">Sat</div></div>
+    <div class="calendar-grid" id="archive" aria-label="Devotional dates"></div>
+    <p class="calendar-caption"><span class="legend-dot" aria-hidden="true"></span> A devotional is available on each marked date.</p>
+    <p class="calendar-summary" id="calendar-summary" aria-live="polite"></p>
   </section>
 </div>
 <script src="devotionals.js"></script>
@@ -43,15 +80,55 @@
 <script>
 (()=>{
  const entries=(window.AJONTE_DEVOTIONALS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ const byDate=new Map(entries.map(item=>[item.date,item]));
  const entryEl=document.getElementById('entry'),archiveEl=document.getElementById('archive');
+ const monthSelect=document.getElementById('month-select'),prev=document.getElementById('prev-month'),next=document.getElementById('next-month');
+ const latest=document.getElementById('latest-reading'),summary=document.getElementById('calendar-summary');
+ const monthFormat=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
  function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
- function render(item){
-   entryEl.innerHTML=`<div class="eyebrow">Daily Devotional</div><h1>${esc(item.title)}</h1><div class="meta">${esc(item.displayDate)} · ${esc(item.reference)} · ${esc(item.translation)}</div><div class="verse">“${esc(item.verse)}”</div><div class="body">${item.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="reflection"><strong>Reflection</strong>${esc(item.reflection)}</div>`;
-   [...archiveEl.children].forEach((b,i)=>b.classList.toggle('active',entries[i]===item));
-   window.scrollTo({top:0,behavior:'smooth'});
+ function monthNumber(date){return Number(date.slice(0,4))*12+Number(date.slice(5,7))-1}
+ function monthDate(month){return new Date(Date.UTC(Math.floor(month/12),month%12,1))}
+ function dateKey(y,m,d){return String(y).padStart(4,'0')+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+ if(!entries.length){
+   entryEl.innerHTML='<div class="eyebrow">Daily Devotional</div><h1>Coming soon</h1>';
+   document.getElementById('calendar-controls').hidden=true;
+   latest.disabled=true;summary.textContent='No devotionals yet.';return;
  }
- entries.forEach((item,i)=>{const b=document.createElement('button');b.className='archive-item';b.type='button';b.innerHTML=`<strong>${esc(item.title)}</strong><span>${esc(item.displayDate)} · ${esc(item.reference)}</span>`;b.addEventListener('click',()=>render(item));archiveEl.appendChild(b)});
- if(entries.length)render(entries[0]);else entryEl.innerHTML='<div class="eyebrow">Daily Devotional</div><h1>Coming soon</h1>';
+ const first=monthNumber(entries[entries.length-1].date),last=monthNumber(entries[0].date);
+ let viewedMonth=last,selectedDate=entries[0].date;
+ for(let m=last;m>=first;m--){
+   const option=document.createElement('option');option.value=String(m);option.textContent=monthFormat.format(monthDate(m));monthSelect.appendChild(option);
+ }
+ function render(item,scroll){
+   selectedDate=item.date;
+   viewedMonth=monthNumber(item.date);
+   entryEl.innerHTML='<div class="eyebrow">Daily Devotional</div><h1>'+esc(item.title)+'</h1><div class="meta">'+esc(item.displayDate)+' · '+esc(item.reference)+' · '+esc(item.translation)+'</div><div class="verse">“'+esc(item.verse)+'”</div><div class="body">'+item.body.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><div class="reflection"><strong>Reflection</strong>'+esc(item.reflection)+'</div>';
+   renderCalendar();
+   if(scroll){entryEl.focus({preventScroll:true});entryEl.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+ }
+ function renderCalendar(){
+   const date=monthDate(viewedMonth),y=date.getUTCFullYear(),m=date.getUTCMonth(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+   monthSelect.value=String(viewedMonth);prev.disabled=viewedMonth<=first;next.disabled=viewedMonth>=last;
+   archiveEl.replaceChildren();let available=0;
+   for(let i=0;i<date.getUTCDay();i++){const blank=document.createElement('span');blank.className='calendar-empty';blank.setAttribute('aria-hidden','true');archiveEl.appendChild(blank);}
+   for(let d=1;d<=days;d++){
+     const key=dateKey(y,m,d),item=byDate.get(key),b=document.createElement('button');
+     b.type='button';b.className='calendar-day';b.textContent=String(d);b.disabled=!item;
+     if(item){
+       available++;b.setAttribute('aria-label',item.displayDate+': '+item.title);b.title=item.title;
+       b.setAttribute('aria-pressed',String(key===selectedDate));
+       const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');b.appendChild(dot);
+       b.addEventListener('click',()=>render(item,true));
+     }else{b.setAttribute('aria-label',key+' — no devotional');}
+     archiveEl.appendChild(b);
+   }
+   summary.textContent=monthFormat.format(date)+' · '+available+' '+(available===1?'devotional':'devotionals')+(monthNumber(selectedDate)===viewedMonth?' · Reading '+byDate.get(selectedDate).displayDate:'');
+ }
+ prev.addEventListener('click',()=>{if(viewedMonth>first){viewedMonth--;renderCalendar();}});
+ next.addEventListener('click',()=>{if(viewedMonth<last){viewedMonth++;renderCalendar();}});
+ monthSelect.addEventListener('change',()=>{const m=Number(monthSelect.value);if(Number.isInteger(m)&&m>=first&&m<=last){viewedMonth=m;renderCalendar();}});
+ latest.addEventListener('click',()=>render(entries[0],true));
+ render(entries[0],false);
 })();
 </script>
 </body>
